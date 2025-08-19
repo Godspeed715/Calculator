@@ -3,6 +3,7 @@
     flex-direction: column;
     background: #eee;
     width: min-content;
+    border-radius: 8px;
 }
 .row{
     display: flex;
@@ -20,5 +21,8 @@ button{
     background-color: #fff;
     height: 50px;
     margin: 8px;
-    
+    border-radius: 8px;
+    text-align: right;
+    padding: 4px 2px;
+    font-size: 40px;
 }
