@@ -1,3 +1,7 @@
+// Description: A simple calculator script that performs basic arithmetic operations
+
+// Function declarations 
+"use strict";
 function add(a, b){
     return a+b
 }
@@ -23,7 +27,6 @@ function operate(var1, var2, sign){
 
     firstVar = output
     secondVar = 0
-    
     return output
 }
 function input(num){
@@ -31,29 +34,31 @@ function input(num){
         firstVar = firstVar==undefined ? num : firstVar*10 + num 
     else if (currentVar==2)
         secondVar = secondVar==undefined ? num : secondVar*10 + num
-
 }
-
 function clear(){
     firstVar = 0
     secondVar = 0
     currentOperator = undefined
-    textBox.textContent = firstVar
+    textBox.textContent = 0
 }
-// function diplay(){
-//     if (currentVar==1)
 
-// }
-
+// Declaration of variables
 let firstVar = 0
 let secondVar = 0
 let currentOperator
 let currentVar=1
-const textBox = document.querySelector(".text-box")
 
+// Declaration of DOM elements
+const textBox = document.querySelector(".text-box")
 let numbers = document.querySelectorAll(".number")
 numbers = [...numbers]
+let operators = document.querySelectorAll(".operator")
+operators = [...operators]
+let clearBtn = document.querySelector(".clear")
 
+textBox.textContent = 0 // Initialize the text box to display 0
+
+// Event listeners for numbers and operators and clear button
 numbers.forEach(number => {
     number.addEventListener("click", (num) => {
         input(parseInt(number.textContent))
@@ -61,35 +66,26 @@ numbers.forEach(number => {
     })
     
 });
-
-let operators = document.querySelectorAll(".operator")
-operators = [...operators]
-
 operators.forEach(operator => {
     operator.addEventListener("click", (sign) => {
-        currentOperator = sign.target.textContent
-        console.log(sign.target.textContent);
-        if(currentOperator===undefined){
-            textBox.textContent = currentVar == 1 ? firstVar : secondVar
-            currentVar = currentVar == 1 ? 2 :1   
-        }
-        else if (currentOperator==="="){
-            currentVar=1
-            currentOperator = undefined
-            operate(firstVar,secondVar,currentOperator)
+        if(operator.textContent === "="){
+            operate(firstVar, secondVar, currentOperator)
             textBox.textContent = firstVar
-            
+            currentVar = 1
+            currentOperator = undefined
+        }
+        else if(currentOperator === undefined){
+            textBox.textContent = currentVar == 1 ? firstVar : secondVar
+            currentVar = 2
+            currentOperator = operator.textContent
         }
         else {
             operate(firstVar, secondVar, currentOperator)
             textBox.textContent = firstVar
+            currentOperator = operator.textContent
         }
-         currentOperator = operator.textContent
     })
-    
 });
-
-let clearBtn = document.querySelector(".clear")
 clearBtn.addEventListener("click", clear)
 
 
