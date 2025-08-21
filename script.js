@@ -23,13 +23,28 @@ function operate(var1, var2, sign){
     else if (sign=="×")
         output = multiply(var1,var2)
     else if (sign=="÷")
-        output = divide(var1,var2)
+        if (b===0){
+            textBox.textContent = "undefined"
+            firstVar = 0
+            secondVar = 0   
+            return output // Return early to avoid further calculations
+        }
+        else
+            output = divide(var1,var2)
 
     firstVar = output
     secondVar = 0
     return output
 }
 function input(num){
+    if (justEvaluated) {
+        firstVar = num;
+        secondVar = 0;
+        currentVar = 1;
+        justEvaluated = false;
+        textBox.textContent = firstVar;
+        return;
+    }
     if(currentVar==1)
         firstVar = firstVar==undefined ? num : firstVar*10 + num 
     else if (currentVar==2)
@@ -55,6 +70,7 @@ numbers = [...numbers]
 let operators = document.querySelectorAll(".operator")
 operators = [...operators]
 let clearBtn = document.querySelector(".clear")
+let justEvaluated = false; // Add this flag
 
 textBox.textContent = 0 // Initialize the text box to display 0
 
@@ -73,6 +89,7 @@ operators.forEach(operator => {
             textBox.textContent = firstVar
             currentVar = 1
             currentOperator = undefined
+            justEvaluated = true
         }
         else if(currentOperator === undefined){
             textBox.textContent = currentVar == 1 ? firstVar : secondVar
