@@ -20,9 +20,6 @@ function operate(var1, var2, sign){
         output = multiply(var1,var2)
     else if (sign=="÷")
         output = divide(var1,var2)
-    else if (sign=="="){
-        1+1
-    }
 
     firstVar = output
     secondVar = 0
@@ -35,6 +32,13 @@ function input(num){
     else if (currentVar==2)
         secondVar = secondVar==undefined ? num : secondVar*10 + num
 
+}
+
+function clear(){
+    firstVar = 0
+    secondVar = 0
+    currentOperator = undefined
+    textBox.textContent = firstVar
 }
 // function diplay(){
 //     if (currentVar==1)
@@ -63,10 +67,18 @@ operators = [...operators]
 
 operators.forEach(operator => {
     operator.addEventListener("click", (sign) => {
-        console.log(currentOperator);
+        currentOperator = sign.target.textContent
+        console.log(sign.target.textContent);
         if(currentOperator===undefined){
             textBox.textContent = currentVar == 1 ? firstVar : secondVar
             currentVar = currentVar == 1 ? 2 :1   
+        }
+        else if (currentOperator==="="){
+            currentVar=1
+            currentOperator = undefined
+            operate(firstVar,secondVar,currentOperator)
+            textBox.textContent = firstVar
+            
         }
         else {
             operate(firstVar, secondVar, currentOperator)
@@ -78,12 +90,7 @@ operators.forEach(operator => {
 });
 
 let clearBtn = document.querySelector(".clear")
-clearBtn.addEventListener("click", () => {
-    firstVar = 0
-    secondVar = 0
-    currentOperator = undefined
-    textBox.textContent = firstVar
-})
+clearBtn.addEventListener("click", clear)
 
 
 
