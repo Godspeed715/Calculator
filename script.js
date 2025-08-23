@@ -22,17 +22,19 @@ function operate(var1, var2, sign){
         output = subtract(var1,var2)
     else if (sign=="×")
         output = multiply(var1,var2)
-    else if (sign=="÷")
-        if (b===0){
+    else if (sign=="÷"){
+        if (var2===0){
             textBox.textContent = "undefined"
             firstVar = 0
             secondVar = 0   
             return output // Return early to avoid further calculations
         }
-        else
+        else{
             output = divide(var1,var2)
-
-    firstVar = output
+        }
+    }
+    ans = output
+    firstVar = 0
     secondVar = 0
     return output
 }
@@ -40,7 +42,7 @@ function input(num){
     if (justEvaluated) {
         firstVar = num;
         secondVar = 0;
-        currentVar = 1;
+        currentVar = 2;
         justEvaluated = false;
         textBox.textContent = firstVar;
         return;
@@ -51,15 +53,15 @@ function input(num){
         secondVar = secondVar==undefined ? num : secondVar*10 + num
 }
 function clear(){
-    firstVar = 0
-    secondVar = 0
+    firstVar = undefined
+    secondVar = undefined
     currentOperator = undefined
-    textBox.textContent = 0
 }
 
 // Declaration of variables
-let firstVar = 0
-let secondVar = 0
+let firstVar 
+let secondVar
+let ans  
 let currentOperator
 let currentVar=1
 
@@ -84,22 +86,8 @@ numbers.forEach(number => {
 });
 operators.forEach(operator => {
     operator.addEventListener("click", (sign) => {
-        if(operator.textContent === "="){
+        if (!(firstVar===undefined && secondVar===undefined)){
             operate(firstVar, secondVar, currentOperator)
-            textBox.textContent = firstVar
-            currentVar = 1
-            currentOperator = undefined
-            justEvaluated = true
-        }
-        else if(currentOperator === undefined){
-            textBox.textContent = currentVar == 1 ? firstVar : secondVar
-            currentVar = 2
-            currentOperator = operator.textContent
-        }
-        else {
-            operate(firstVar, secondVar, currentOperator)
-            textBox.textContent = firstVar
-            currentOperator = operator.textContent
         }
     })
 });
