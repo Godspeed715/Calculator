@@ -10,6 +10,13 @@ function multiply(a, b){
 function divide(a, b){
     return a/b
 }
+function clear(){
+    firstVar = undefined
+    secondVar = undefined
+    currentOperator = undefined
+    currentVar = 1
+    textBox.textContent = 0
+}
 function operate(var1, var2, sign){
     let output
     if (sign=="+")
@@ -18,9 +25,17 @@ function operate(var1, var2, sign){
         output = subtract(var1,var2)
     else if (sign=="×")
         output = multiply(var1,var2)
-    else if (sign=="÷")
-        output = divide(var1,var2)
+    else if (sign=="÷"){
+        if (var2===0){
+            clear()
+            return "Zero Error"
+        }
+        else{
+            output = divide(var1,var2)
+        }
+    }
 
+    output = Math.round(output*1000000)/1000000
     firstVar = output
     secondVar = undefined
     justEvaluated = true
@@ -78,13 +93,11 @@ operators.forEach(operator => {
             currentOperator = operator.textContent
         }
         else if(operator.textContent === "="){
-            operate(firstVar, secondVar, currentOperator)
-            textBox.textContent = firstVar
+            textBox.textContent = operate(firstVar, secondVar, currentOperator)
             currentOperator = operator.textContent
         }
-        else if (!(firstVar===undefined && secondVar===undefined && currentOperator===undefined)) {
-            operate(firstVar, secondVar, currentOperator)
-            textBox.textContent = firstVar
+        else if (!(firstVar===undefined && secondVar===undefined && currentOperator===undefined)) {   
+            textBox.textContent = operate(firstVar, secondVar, currentOperator)
             currentOperator = operator.textContent
         }
     })
@@ -92,13 +105,7 @@ operators.forEach(operator => {
 });
 // resets values to defaults
 
-clearBtn.addEventListener("click", () => {
-    firstVar = undefined
-    secondVar = undefined
-    currentOperator = undefined
-    currentVar = 1
-    textBox.textContent = 0
-})
+clearBtn.addEventListener("click", clear)
 
 
 
