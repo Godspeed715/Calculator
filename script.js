@@ -1,7 +1,3 @@
-// Description: A simple calculator script that performs basic arithmetic operations
-
-// Function declarations 
-"use strict";
 function add(a, b){
     return a+b
 }
@@ -22,61 +18,44 @@ function operate(var1, var2, sign){
         output = subtract(var1,var2)
     else if (sign=="×")
         output = multiply(var1,var2)
-    else if (sign=="÷"){
-        if (var2===0){
-            textBox.textContent = "undefined"
-            firstVar = 0
-            secondVar = 0   
-            return output // Return early to avoid further calculations
-        }
-        else{
-            output = divide(var1,var2)
-        }
-    }
-    ans = output
-    firstVar = 0
-    secondVar = 0
+    else if (sign=="÷")
+        output = divide(var1,var2)
+
+    firstVar = output
+    secondVar = undefined
+    justEvaluated = true
     return output
 }
 function input(num){
-    if (justEvaluated) {
-        firstVar = num;
-        secondVar = 0;
-        currentVar = 2;
-        justEvaluated = false;
-        textBox.textContent = firstVar;
-        return;
-    }
-    if(currentVar==1)
-        firstVar = firstVar==undefined ? num : firstVar*10 + num 
+    if (justEvaluated && currentOperator==="="){
+        textBox.textContent=firstVar
+        currentVar = 1
+        currentOperator = undefined
+    } 
+    if(currentVar==1){
+        firstVar = !(firstVar===undefined) ? 0 : undefined
+        firstVar = firstVar===undefined ? num : firstVar*10 + num 
+    }   
     else if (currentVar==2)
-        secondVar = secondVar==undefined ? num : secondVar*10 + num
-}
-function clear(){
-    firstVar = undefined
-    secondVar = undefined
-    currentOperator = undefined
-}
+        secondVar = secondVar===undefined ? num : secondVar*10 + num
+        
 
-// Declaration of variables
+}
+// declares variables
 let firstVar 
-let secondVar
-let ans  
+let secondVar 
 let currentOperator
 let currentVar=1
+let justEvaluated = false
 
-// Declaration of DOM elements
+// declares DOM variables
 const textBox = document.querySelector(".text-box")
 let numbers = document.querySelectorAll(".number")
 numbers = [...numbers]
 let operators = document.querySelectorAll(".operator")
 operators = [...operators]
 let clearBtn = document.querySelector(".clear")
-let justEvaluated = false; // Add this flag
 
-textBox.textContent = 0 // Initialize the text box to display 0
-
-// Event listeners for numbers and operators and clear button
 numbers.forEach(number => {
     number.addEventListener("click", (num) => {
         input(parseInt(number.textContent))
@@ -84,14 +63,42 @@ numbers.forEach(number => {
     })
     
 });
+// add event listeners to all button with logic i dont understand
 operators.forEach(operator => {
     operator.addEventListener("click", (sign) => {
-        if (!(firstVar===undefined && secondVar===undefined)){
+        console.log(currentOperator);
+        if (firstVar === undefined)
+            return
+        else if(currentOperator===undefined){
+            textBox.textContent = currentVar == 1 ? firstVar : secondVar
+            currentVar = currentVar == 1 ? 2 :1 
+            currentOperator = operator.textContent  
+        }
+        else if(secondVar===undefined){
+            currentOperator = operator.textContent
+        }
+        else if(operator.textContent === "="){
             operate(firstVar, secondVar, currentOperator)
+            textBox.textContent = firstVar
+            currentOperator = operator.textContent
+        }
+        else if (!(firstVar===undefined && secondVar===undefined && currentOperator===undefined)) {
+            operate(firstVar, secondVar, currentOperator)
+            textBox.textContent = firstVar
+            currentOperator = operator.textContent
         }
     })
+    
 });
-clearBtn.addEventListener("click", clear)
+// resets values to defaults
+
+clearBtn.addEventListener("click", () => {
+    firstVar = undefined
+    secondVar = undefined
+    currentOperator = undefined
+    currentVar = 1
+    textBox.textContent = 0
+})
 
 
 
